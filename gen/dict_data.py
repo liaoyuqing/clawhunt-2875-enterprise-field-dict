@@ -45,6 +45,11 @@ def uscc_full(prefix17):
     return prefix17 + uscc_check_char(prefix17)
 
 
+def mask_uscc(code18):
+    """统一社会信用代码展示掩码：保留前 6 位与后 4 位，中间 8 位以 * 替代。"""
+    return code18[:6] + "*" * 8 + code18[-4:]
+
+
 _RAW = [
     ("id", "企业主键", "uuid", "是",
      "UUID v4，36 位小写带连字符",
@@ -61,7 +66,7 @@ _RAW = [
     ("unified_social_credit_code", "统一社会信用代码", "char(18)", "是",
      "18 位大写；字符集 `0123456789ABCDEFGHJKLMNPQRTUWXY`（不含 I、O、S、V、Z）；第 18 位由校验规则算出（见第 3 节）",
      "人工录入 / 历史导入（OCR 后必须人工复核）", "L3",
-     "企业唯一法定标识，入库前必须通过 18 位校验位验算，验算失败直接拒收。示例：`%s`（虚构，校验位由脚本现算）。" % uscc_full(USCC_PREFIXES[0][1])),
+     "企业唯一法定标识，入库前必须通过 18 位校验位验算，验算失败直接拒收。示例（虚构，校验位由脚本现算）：`" + mask_uscc(uscc_full(USCC_PREFIXES[0][1])) + "`，展示一律按前 6 后 4 脱敏。完整 18 位虚构样例仅出现在第 3 节校验位验算与 `samples/enterprise-sample.json`。"),
     ("enterprise_type", "企业类型", "varchar(32)", "是",
      "枚举 E10（7 个取值）",
      "人工录入 / 历史导入", "L2",
@@ -335,11 +340,6 @@ def uscc_verify(code18):
     """对完整的 18 位代码重新验算，返回 (是否通过, 期望校验位, 实际校验位)。"""
     expected = uscc_check_char(code18[:17])
     return expected == code18[17], expected, code18[17]
-
-
-def mask_uscc(code18):
-    """统一社会信用代码展示掩码：保留前 6 位与后 4 位，中间 8 位以 * 替代。"""
-    return code18[:6] + "*" * 8 + code18[-4:]
 
 
 def level_counts():

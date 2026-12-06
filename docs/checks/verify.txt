@@ -47,8 +47,8 @@
   OK   临江数控 主营业务一句话 23 字（>=20）
      掩码演示（列表页）: 91310115MA1K35Q737 -> 913101********Q737 / 13900000001 -> 139****0001
 == 9. 文件大小 ==
-    fields.md       20483 bytes
-    fields.xlsx     23257 bytes
+    fields.md       20619 bytes
+    fields.xlsx     23335 bytes
     enums.md        10482 bytes
     README.md        7650 bytes
 

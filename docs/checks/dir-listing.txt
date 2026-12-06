@@ -11,10 +11,10 @@ docs/checks/stats.txt                                     2076
 docs/checks/uscc-check.txt                                2772
 docs/checks/verify.txt                                    2989
 enums.md                                                 10482
-fields.md                                                20483
-fields.xlsx                                              23257
+fields.md                                                20619
+fields.xlsx                                              23335
 gen/build.py                                             23814
-gen/dict_data.py                                         24819
+gen/dict_data.py                                         24969
 gen/stats.py                                              2706
 gen/uscc_check.py                                         2272
 gen/verify.py                                            10794
@@ -22,4 +22,4 @@ requirements.txt                                            17
 samples/enterprise-sample.json                            3292
 --------------------------------------------------------------
 文件数                                                         17
-合计字节                                                    138997
+合计字节                                                    139361

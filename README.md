@@ -35,7 +35,7 @@ python gen/build.py
 预期输出（实测）：
 
 ```text
-fields.md   11664 字符
+fields.md   11740 字符
 enums.md    5653 字符
 fields.xlsx 已写出
 samples/enterprise-sample.json 已写出（2 条虚构记录）
@@ -78,7 +78,7 @@ python gen/stats.py
 | 必填字段 | 20 |
 | 敏感级 L1 / L2 / L3 / L4 | 6 / 21 / 5 / 2 |
 | 枚举集 / 取值 | 12 / 80 |
-| `fields.md` | 20483 字节 |
+| `fields.md` | 20619 字节 |
 | `fields.xlsx` | 约 22.7 KB（zip 内时间戳会使字节数上下浮动，精确值以 `docs/checks/dir-listing.txt` 为准） |
 | `enums.md` | 10482 字节 |
 
