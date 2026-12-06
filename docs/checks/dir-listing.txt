@@ -1,0 +1,21 @@
+# 真实命令输出留档
+# 命令：Get-ChildItem -Recurse -File | Select Length, RelativePath
+# 目录：仓库根目录（相对路径，无本机绝对路径）
+# 采集时间：2026-12-06（Asia/Shanghai）
+# ---------------------------------------------------------------
+23603    gen/build.py
+23997    gen/dict_data.py
+2479     gen/stats.py
+2045     gen/uscc_check.py
+10457    gen/verify.py
+317      gen/_dbg.py
+3090     samples/enterprise-sample.json
+33       .gitignore
+10482    enums.md
+19688    fields.md
+22824    fields.xlsx
+7166     README.md
+17       requirements.txt
+38       session-id.txt
+[exit=]
+
