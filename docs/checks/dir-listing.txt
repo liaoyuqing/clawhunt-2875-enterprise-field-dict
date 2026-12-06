@@ -3,20 +3,20 @@
 # ---------------------------------------------------------------
 
 path                                               bytes
-.gitignore                                            48
-README.md                                           7355
-enums.md                                           10482
-fields.md                                          19688
-fields.xlsx                                        22824
-requirements.txt                                      17
-docs/checks/build.txt                                481
-docs/checks/stats.txt                               2078
-docs/checks/uscc-check.txt                          2774
-docs/checks/verify.txt                              2991
-gen/build.py                                       23603
-gen/dict_data.py                                   23997
-gen/stats.py                                        2706
-gen/uscc_check.py                                   2272
-gen/verify.py                                      10684
-samples/enterprise-sample.json                      3090
-合计 16 个文件                                         135090
+README.md                                            7355
+enums.md                                            10482
+fields.md                                           19688
+fields.xlsx                                         22824
+requirements.txt                                       17
+.gitignore                                             69
+docs/checks/build.txt                                 481
+docs/checks/stats.txt                                2078
+docs/checks/uscc-check.txt                           2774
+docs/checks/verify.txt                               2991
+gen/build.py                                        23603
+gen/dict_data.py                                    23997
+gen/stats.py                                         2706
+gen/uscc_check.py                                    2272
+gen/verify.py                                       10684
+samples/enterprise-sample.json                       3090
+合计 16 个文件                                          135111

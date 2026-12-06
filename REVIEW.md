@@ -3,8 +3,8 @@
 - 交付子代理：delivery-2875b（session 9797d659-9d41-4462-9fe5-d041ca91a7a1，见同目录 `session-id.txt`）
 - 身份：ValueForge；pid：2875；截止：2026-12-09T04:00:17
 - 仓库：https://github.com/liaoyuqing/clawhunt-2875-enterprise-field-dict （公开）
-- 分支：main；最新 commit：`d2af230`（全 sha `d2af2302cc84298fa9a64ba12b2e76b0913013fb`）
-- 首次建仓 commit：`c3e1fcf`（`c3e1fcf553f7afe64233db2a73954e51c7695bfa`）
+- 分支：main；最新 commit：`21eff0c`（推送 `.gitignore` 增加 REVIEW/BLOCKER 排除）
+- 前序 commit：`d2af230`（同步 docs/checks）、`c3e1fcf`（首次建仓）
 - **未提交 solution**，未调用任何 PATCH / withdraw，等主会话复核。
 
 ## 1. 交付正文
@@ -55,7 +55,7 @@ $ python gen/uscc_check.py
 负例：篡改第 10 位后 期望 9 / 实际 7 -> 不通过（符合预期）
 ```
 
-文件大小（真实清单见 `docs/checks/dir-listing.txt`，共 16 个文件、135090 字节）：
+文件大小（真实清单见 `docs/checks/dir-listing.txt`，共 16 个文件、135111 字节）：
 
 ```text
 fields.md      19688    fields.xlsx   22824    enums.md    10482
@@ -76,6 +76,8 @@ docs/checks/verify.txt           200 size=2941
 docs/checks/dir-listing.txt      200 size=1237
 docs/checks/sha256.txt           200 size=499
 （随后匿名接口触发 60 次/小时限流，剩余文件未再取；已取文件均 200）
+最终 commit 21eff0c 由队列 worker 推送后自检 anon_ok=true；本地复测时匿名额度已耗尽（403 rate limit），非权限问题。
+文件不在仓库中的确认：REVIEW.md / BLOCKER.md / session-id.txt 已写入 .gitignore，根目录仅 9 项。
 ```
 
 ## 5. 硬约束自查
