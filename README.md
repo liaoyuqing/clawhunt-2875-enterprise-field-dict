@@ -7,10 +7,10 @@
 
 | 文件 | 说明 |
 | --- | --- |
-| `fields.md` | 字段字典 Markdown 主文档：32 个字段 × 8 个属性、按业务域索引、统一社会信用代码 18 位校验规则与两个虚构示例的逐位验算、L3/L4 高亮与展示导出限制 |
+| `fields.md` | 字段字典 Markdown 主文档：34 个字段 × 8 个属性、按业务域索引、统一社会信用代码 18 位校验规则与两个虚构示例的逐位验算、L3/L4 高亮与展示导出限制 |
 | `fields.xlsx` | 同一份字典的 Excel：`字段字典`（表头冻结、L3/L4 整行底色高亮）、`枚举取值`、`敏感级与限制`、`USCC 校验` 四个工作表 |
 | `enums.md` | 枚举取值表：12 个枚举集、80 个取值，每个取值给出存储值与说明 |
-| `samples/enterprise-sample.json` | 2 条虚构企业样例记录，含全部 32 个字段的真实写法（枚举存存储值、金额存分、时间为 timestamptz） |
+| `samples/enterprise-sample.json` | 2 条虚构企业样例记录，含全部 34 个字段的真实写法（枚举存存储值、金额存分、时间为 timestamptz） |
 | `gen/` | 生成与自测脚本（数据源、渲染、校验） |
 | `docs/checks/` | 真实命令输出留档：生成、自测、统计、USCC 验算、文件清单（字节）、核心文件 SHA256 |
 
@@ -35,11 +35,11 @@ python gen/build.py
 预期输出（实测）：
 
 ```text
-fields.md   11247 字符
+fields.md   11680 字符
 enums.md    5653 字符
 fields.xlsx 已写出
 samples/enterprise-sample.json 已写出（2 条虚构记录）
-字段 32 个，敏感级 {'L1': 6, 'L2': 19, 'L3': 5, 'L4': 2}
+字段 34 个，敏感级 {'L1': 6, 'L2': 21, 'L3': 5, 'L4': 2}
 ```
 
 生成是幂等的：重复执行只会覆盖 `fields.md`、`enums.md`、`fields.xlsx`、`samples/enterprise-sample.json` 四个文件。
@@ -57,8 +57,8 @@ python gen/verify.py
 
 ```text
 == 1. fields.md 字段与 8 属性 ==
-  OK   Markdown 字段数 32（要求 >= 24）
-  OK   8 属性齐全的字段 32 / 32
+  OK   Markdown 字段数 34（要求 >= 24）
+  OK   8 属性齐全的字段 34 / 34
   ...
 结果: 32 项通过, 0 项失败
 ```
@@ -73,13 +73,13 @@ python gen/stats.py
 
 | 口径 | 数值 |
 | --- | --- |
-| 字段总数 | 32（需求下限 24） |
-| 8 属性齐全 | 32 / 32 |
-| 必填字段 | 18 |
-| 敏感级 L1 / L2 / L3 / L4 | 6 / 19 / 5 / 2 |
+| 字段总数 | 34（需求下限 24） |
+| 8 属性齐全 | 34 / 34 |
+| 必填字段 | 20 |
+| 敏感级 L1 / L2 / L3 / L4 | 6 / 21 / 5 / 2 |
 | 枚举集 / 取值 | 12 / 80 |
-| `fields.md` | 19688 字节 |
-| `fields.xlsx` | 约 22.8 KB（zip 压缩时间戳会使其上下浮动 1 字节，精确值见 `docs/checks/dir-listing.txt`） |
+| `fields.md` | 20493 字节 |
+| `fields.xlsx` | 约 22.7 KB（zip 内时间戳会使字节数上下浮动，精确值以 `docs/checks/dir-listing.txt` 为准） |
 | `enums.md` | 10482 字节 |
 
 枚举集：E01 数据来源、E02 敏感级、E03 行业标签、E04 产业链环节、E05 企业规模、
@@ -89,7 +89,9 @@ E11 空间单元类型、E12 健康分等级。逐项取值与说明见 `enums.m
 需求点名的 19 个字段（企业全称、简称、统一社会信用代码、成立日期、注册地址、楼层与空间单元、
 行业标签、产业链环节、企业规模、发展阶段、融资阶段、主营业务一句话、官网、生命周期状态、
 健康分、负责员工、入驻时间、来源渠道、备注）全部覆盖，另补充企业主键、企业类型、注册资本、
-员工人数、法定代表人、联系人、联系电话、所属空间、最后跟进时间、字段完整度、创建/更新/删除时间。
+员工人数、法定代表人、联系人、联系电话、所属空间、最后跟进时间、字段完整度、创建/更新/删除时间，
+以及按【统一技术约定】补齐的多租户隔离键 `org_id` 与审计字段 `created_by`（与 `site_id`、`created_at`、
+`updated_at`、`deleted_at` 一并构成业务表统一字段集）。
 
 ## 6. 统一社会信用代码校验
 
@@ -127,9 +129,9 @@ E11 空间单元类型、E12 健康分等级。逐项取值与说明见 `enums.m
 | 对接方 | 约定 |
 | --- | --- |
 | 会员数据中台 / CRM | `samples/enterprise-sample.json` 可直接作为 `GET /enterprises/{id}` 的 mock 返回体，字段名与枚举存储值即为契约 |
-| 员工与空间对象 | `account_employee_id`、`site_id` 为 uuid，分别指向 `employee`、`site` 对象；本单不建表，未就绪时用固定 UUID 桩值 |
+| 员工与空间对象 | `org_id`、`account_employee_id`、`site_id`、`created_by` 为 uuid，分别指向 `org`、`employee`、`site`、`employee` 对象；本单不建表，未就绪时用固定 UUID 桩值 |
 | 权限中心（RBAC） | 需要「字段级」权限位：`field.{name_en}.read` / `.export`，L3/L4 字段的明文读取单独授权 |
-| 审计日志 | L3/L4 的明文查看与导出写入 `audit_log`：who / when / 字段集合 / 行数 / 用途 / 审批单号 |
+| 审计日志 | L3/L4 的明文查看与导出写入 `audit_log`：who（取 `created_by`）/ when / 组织（`org_id`）/ 字段集合 / 行数 / 用途 / 审批单号 |
 | 招商业务员工作台 | 「我的会员」按 `account_employee_id` 过滤；沉默预警按 `last_follow_up_time` 超过 45 天 |
 | 管理驾驶舱 | 生命周期漏斗用 `lifecycle_status`，健康度分布用 `health_score` 映射 E12，空置率用 `move_in_time` 与退租事件 |
 | 微信小程序会员端 | 仅展示 L1 与「本企业可见」的 L2 字段，L3/L4 一律不下发 |

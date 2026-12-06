@@ -3,11 +3,10 @@
 # 目录：仓库根目录（文中均为相对路径）
 # 采集时间：2026-12-06（Asia/Shanghai）
 # ---------------------------------------------------------------
-
 == 1. fields.md 字段与 8 属性 ==
-  OK   Markdown 字段数 32（要求 >= 24）
-  OK   8 属性齐全的字段 32 / 32
-  OK   英文字段名无重复（32 个）
+  OK   Markdown 字段数 34（要求 >= 24）
+  OK   8 属性齐全的字段 34 / 34
+  OK   英文字段名无重复（34 个）
   OK   英文字段名全部为 snake_case
   OK   敏感级取值均在 L1–L4 内
 == 2. L3/L4 高亮标记 ==
@@ -27,31 +26,31 @@
   OK   字段实际引用枚举 10 个（行业标签/产业链/规模/阶段/融资/生命周期/渠道/类型等）
 == 5. fields.xlsx 结构与高亮 ==
   OK   表头行已冻结：freeze_panes=C2
-  OK   xlsx 行数 32 与 md 字段数 32 一致
-  OK   xlsx 每行 8 属性齐全 32 / 32
+  OK   xlsx 行数 34 与 md 字段数 34 一致
+  OK   xlsx 每行 8 属性齐全 34 / 34
   OK   xlsx 中 L3/L4 行 7 行，与 Markdown 标记数一致
   OK   L3/L4 整行底色填充正确、L1/L2 行无填充
   OK   xlsx 说明列对 L3/L4 标注「需脱敏」
   OK   xlsx 工作表：字段字典, 枚举取值, 敏感级与限制, USCC 校验
 == 6. 字段与 md/xlsx 交叉一致 ==
   OK   Markdown 与 xlsx 字段顺序与名称完全一致
-  OK   产物字段数与数据源 32 一致
+  OK   产物字段数与数据源 34 一致
 == 7. 需求指定字段覆盖 ==
-  OK   需求点名字段全部覆盖（19/19），缺：无
-     共 32 个中文字段名，示例前 5：企业主键、企业全称、企业简称、统一社会信用代码、企业类型
+  OK   需求点名字段全部覆盖（21/21），缺：无
+     共 34 个中文字段名，示例前 5：企业主键、企业全称、企业简称、统一社会信用代码、企业类型
 == 8. 样例 JSON 与枚举一致性 ==
   OK   样例记录 2 条
-  OK   每条样例恰好包含 32 个字典字段，无多余键
+  OK   每条样例恰好包含 34 个字典字段，无多余键
      参与枚举校验的字段 8 个：development_stage、enterprise_scale、enterprise_type、financing_stage、industry_chain_segment、industry_tags、lifecycle_status、source_channel
   OK   样例中枚举存储值均在 enums.md 白名单内
   OK   星澜智造 主营业务一句话 27 字（>=20）
   OK   临江数控 主营业务一句话 23 字（>=20）
      掩码演示（列表页）: 91310115MA1K35Q737 -> 913101********Q737 / 13900000001 -> 139****0001
 == 9. 文件大小 ==
-    fields.md       19688 bytes
-    fields.xlsx     22824 bytes
+    fields.md       20493 bytes
+    fields.xlsx     23253 bytes
     enums.md        10482 bytes
-    README.md        7355 bytes
+    README.md        7650 bytes
 
 结果: 32 项通过, 0 项失败
 

@@ -156,6 +156,7 @@ def main():
     required = ["企业全称", "简称", "统一社会信用代码", "成立日期", "注册地址", "楼层",
                 "行业标签", "产业链环节", "企业规模", "发展阶段", "融资阶段", "主营业务",
                 "官网", "生命周期状态", "健康分", "负责员工", "入驻时间", "来源渠道", "备注"]
+    required += ["组织标识", "创建人"]  # 返修追加：统一技术约定的多租户与审计字段
     zh_names = [strip_mark(r[2]) for r in md_rows]
     miss = [k for k in required if not any(k in z for z in zh_names)]
     check(not miss, "需求点名字段全部覆盖（%d/%d），缺：%s" % (

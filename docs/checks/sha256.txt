@@ -1,8 +1,11 @@
 # SHA256（核心交付物）
 # ---------------------------------------------------------------
 
-15bde6ea22da05c04978ef9638ed2efdccf549151031870a3d3510e23057e02b  fields.md
-c87e3ce3c1b5c021c38b87c5a2e39720191cad57180cbdb9959cd7e66f6e3583  fields.xlsx
+0d8e9aec70d861e87808d63098e7bbbc799ef29a46b5f138bc4ac4434baa7eff  fields.md
+bc3b174651e5c77d1807e320ee4268e2763dcad015d3a091adafb9d586e36fb5  fields.xlsx
 6f983a5baa05dfc30c9656a67cd673a1d6b2a2696e29cc50b128f9c0e46a2cc9  enums.md
-a41dd97a3acc1315378bb06585ae80d071197d5630e55ca7458f528da63076ea  README.md
-857780aed1d088d1c2d520a455d708d7474d0107c6e9b1d26e8ab46e7465cc32  samples/enterprise-sample.json
+c29a0593c0ae72201fd5bdf5ee9da6b357831b7082dc00d7551d194f83ec4b14  README.md
+a8d12ac2482c2b460b0edb0f59ff71b641bf97e7716a72b7eef743089b726ddd  samples/enterprise-sample.json
+d49b07ed3807f35714be8915aced433f1b1377b0a6db123bbaf9aff27f7ced12  gen/dict_data.py
+afab5d13f92fdb00b419a65dafe2d3fbb4c3d9d777975d4944a6be200ae87ad7  gen/build.py
+9b96d7f85b10f22d6731f75fdf5b4d9b92e8428bbde5e3c7b3e15e7fab1ef664  gen/verify.py
