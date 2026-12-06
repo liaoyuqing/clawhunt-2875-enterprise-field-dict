@@ -39,12 +39,12 @@
   示例 B 前17位=91330106MA2H7D6L9 S=2509 S%31=29 C=2 校验位=2 完整=91330106MA2H7D6L92 掩码=913301********6L92
 
 文件大小（字节）:
-  fields.md                                   20493
-  fields.xlsx                                 23253
+  fields.md                                   20483
+  fields.xlsx                                 23257
   enums.md                                    10482
   README.md                                    7650
-  samples/enterprise-sample.json               3314
-  合计（不含 docs 与 gen）                           65192
+  samples/enterprise-sample.json               3292
+  合计（不含 docs 与 gen）                           65164
 
 Python: 3.11.9
 openpyxl: 3.1.5

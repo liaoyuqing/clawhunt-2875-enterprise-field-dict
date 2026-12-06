@@ -1,6 +1,6 @@
 [
   {
-    "enterprise_id": "6f1d3c2a-8b47-4e19-9a05-2c7d51b8e3f4",
+    "id": "6f1d3c2a-8b47-4e19-9a05-2c7d51b8e3f4",
     "enterprise_full_name": "星澜智造（上海）科技有限公司",
     "enterprise_short_name": "星澜智造",
     "unified_social_credit_code": "91310115MA1K35Q737",
@@ -39,7 +39,7 @@
     "deleted_at": null
   },
   {
-    "enterprise_id": "c48b2e51-7d06-42af-93c1-8f5e0d7a2b64",
+    "id": "c48b2e51-7d06-42af-93c1-8f5e0d7a2b64",
     "enterprise_full_name": "临江数控（杭州）股份有限公司",
     "enterprise_short_name": "临江数控",
     "unified_social_credit_code": "91330106MA2H7D6L92",

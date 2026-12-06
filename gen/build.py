@@ -15,7 +15,7 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 
 # 业务域分组：只用于索引，不改变字段定义。
 DOMAINS = [
-    ("A. 身份与工商", ["enterprise_id", "enterprise_full_name", "enterprise_short_name",
+    ("A. 身份与工商", ["id", "enterprise_full_name", "enterprise_short_name",
                        "unified_social_credit_code", "enterprise_type", "registration_date",
                        "registered_capital_amount"]),
     ("B. 空间与入驻", ["registration_address", "floor_unit", "site_id", "move_in_time",
@@ -387,7 +387,7 @@ def render_sample_json():
     full_b = D.uscc_full(D.USCC_PREFIXES[1][1])
     samples = [
         rec(
-            enterprise_id="6f1d3c2a-8b47-4e19-9a05-2c7d51b8e3f4",
+            id="6f1d3c2a-8b47-4e19-9a05-2c7d51b8e3f4",
             enterprise_full_name="星澜智造（上海）科技有限公司",
             enterprise_short_name="星澜智造",
             unified_social_credit_code=full_a,
@@ -423,7 +423,7 @@ def render_sample_json():
             deleted_at=None,
         ),
         rec(
-            enterprise_id="c48b2e51-7d06-42af-93c1-8f5e0d7a2b64",
+            id="c48b2e51-7d06-42af-93c1-8f5e0d7a2b64",
             enterprise_full_name="临江数控（杭州）股份有限公司",
             enterprise_short_name="临江数控",
             unified_social_credit_code=full_b,

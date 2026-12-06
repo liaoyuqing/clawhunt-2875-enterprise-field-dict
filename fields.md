@@ -19,7 +19,7 @@
 
 | # | 英文字段名 | 中文名 | 类型 | 必填 | 取值范围或枚举 | 数据来源 | 敏感级 | 说明与虚构示例 |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| 1 | `enterprise_id` | 企业主键 | uuid | 是 | UUID v4，36 位小写带连字符 | 系统生成 | 🔵 L2 内部 | 企业对象唯一标识，其它业务表统一通过该字段建立外键；企业改名、迁址、换负责人均不变。示例：`6f1d3c2a-8b47-4e19-9a05-2c7d51b8e3f4`。 |
+| 1 | `id` | 企业主键 | uuid | 是 | UUID v4，36 位小写带连字符 | 系统生成 | 🔵 L2 内部 | 企业对象主键，物理列名 id；其它业务表统一通过该字段建立外键，企业改名、迁址、换负责人均不变。示例：`6f1d3c2a-8b47-4e19-9a05-2c7d51b8e3f4`。 |
 | 2 | `enterprise_full_name` | 企业全称 | varchar(120) | 是 | 2–120 个字符；与营业执照登记名称逐字一致；不允许纯符号、不允许填写简称 | 人工录入 / 历史导入 | 🔵 L2 内部 | 对外签约与开票使用的法定名称，是去重与查重的第一依据。示例：`星澜智造（上海）科技有限公司`（虚构）。 |
 | 3 | `enterprise_short_name` | 企业简称 | varchar(40) | 否 | 2–40 个字符；仅中英文、数字与括号；同一空间内重名时告警但不阻断 | 人工录入 / AI 抽取后复核 | 🟢 L1 公开 | 工作台列表、看板与小程序卡片上的展示名，缺省时由企业全称按规则截取。示例：`星澜智造`（虚构）。 |
 | 4 | **unified_social_credit_code** | 统一社会信用代码 | char(18) | 是 | 18 位大写；字符集 `0123456789ABCDEFGHJKLMNPQRTUWXY`（不含 I、O、S、V、Z）；第 18 位由校验规则算出（见第 3 节） | 人工录入 / 历史导入（OCR 后必须人工复核） | **🟠 L3 敏感** | 企业唯一法定标识，入库前必须通过 18 位校验位验算，验算失败直接拒收。示例：`91310115MA1K35Q737`（虚构，校验位由脚本现算）。 |
@@ -56,7 +56,7 @@
 
 ## 2. 按业务域索引
 
-- **A. 身份与工商**（7 个）：`enterprise_id`、`enterprise_full_name`、`enterprise_short_name`、`unified_social_credit_code`、`enterprise_type`、`registration_date`、`registered_capital_amount`
+- **A. 身份与工商**（7 个）：`id`、`enterprise_full_name`、`enterprise_short_name`、`unified_social_credit_code`、`enterprise_type`、`registration_date`、`registered_capital_amount`
 - **B. 空间与入驻**（5 个）：`registration_address`、`floor_unit`、`site_id`、`move_in_time`、`lifecycle_status`
 - **C. 经营画像**（8 个）：`employee_count`、`industry_tags`、`industry_chain_segment`、`enterprise_scale`、`development_stage`、`financing_stage`、`main_business`、`official_website`
 - **D. 联系与人员**（4 个）：`legal_representative`、`contact_person`、`contact_phone`、`account_employee_id`

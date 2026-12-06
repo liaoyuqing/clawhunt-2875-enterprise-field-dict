@@ -2,22 +2,24 @@
 # 等价于 ls -l / dir，路径为仓库相对路径；不含 .git、本清单自身与本地会话文件
 # ---------------------------------------------------------------
 
-path                                                bytes
-.gitignore                                             69
-README.md                                            7650
-docs/checks/build.txt                                 437
-docs/checks/sha256.txt                                741
-docs/checks/stats.txt                                2032
-docs/checks/uscc-check.txt                           2703
-docs/checks/verify.txt                               2940
-enums.md                                            10482
-fields.md                                           20493
-fields.xlsx                                         23253
-gen/build.py                                        23847
-gen/dict_data.py                                    24818
-gen/stats.py                                         2706
-gen/uscc_check.py                                    2272
-gen/verify.py                                       10794
-requirements.txt                                       17
-samples/enterprise-sample.json                       3314
-合计 17 个文件                                          138568
+path                                                     bytes
+.gitignore                                                  69
+README.md                                                 7650
+docs/checks/build.txt                                      441
+docs/checks/sha256.txt                                    1064
+docs/checks/stats.txt                                     2076
+docs/checks/uscc-check.txt                                2772
+docs/checks/verify.txt                                    2989
+enums.md                                                 10482
+fields.md                                                20483
+fields.xlsx                                              23257
+gen/build.py                                             23814
+gen/dict_data.py                                         24819
+gen/stats.py                                              2706
+gen/uscc_check.py                                         2272
+gen/verify.py                                            10794
+requirements.txt                                            17
+samples/enterprise-sample.json                            3292
+--------------------------------------------------------------
+文件数                                                         17
+合计字节                                                    138997
