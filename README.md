@@ -12,7 +12,7 @@
 | `enums.md` | 枚举取值表：12 个枚举集、80 个取值，每个取值给出存储值与说明 |
 | `samples/enterprise-sample.json` | 2 条虚构企业样例记录，含全部 32 个字段的真实写法（枚举存存储值、金额存分、时间为 timestamptz） |
 | `gen/` | 生成与自测脚本（数据源、渲染、校验） |
-| `docs/checks/` | 真实命令输出留档（生成、自测、统计、USCC 验算、文件清单与 SHA256） |
+| `docs/checks/` | 真实命令输出留档：生成、自测、统计、USCC 验算、文件清单（字节）、核心文件 SHA256 |
 
 ## 2. 运行环境与依赖
 
@@ -79,7 +79,7 @@ python gen/stats.py
 | 敏感级 L1 / L2 / L3 / L4 | 6 / 19 / 5 / 2 |
 | 枚举集 / 取值 | 12 / 80 |
 | `fields.md` | 19688 字节 |
-| `fields.xlsx` | 22825 字节 |
+| `fields.xlsx` | 约 22.8 KB（zip 压缩时间戳会使其上下浮动 1 字节，精确值见 `docs/checks/dir-listing.txt`） |
 | `enums.md` | 10482 字节 |
 
 枚举集：E01 数据来源、E02 敏感级、E03 行业标签、E04 产业链环节、E05 企业规模、

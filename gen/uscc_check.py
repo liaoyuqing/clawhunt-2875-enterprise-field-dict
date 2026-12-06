@@ -7,6 +7,10 @@ import sys
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import dict_data as D  # noqa: E402
 
+if hasattr(sys.stdout, "reconfigure"):
+    # Windows 控制台默认 GBK，脚本里会打印中文与 emoji，统一按 UTF-8 输出。
+    sys.stdout.reconfigure(encoding="utf-8")
+    sys.stderr.reconfigure(encoding="utf-8")
 
 def show(prefix17):
     trace = D.uscc_trace(prefix17)

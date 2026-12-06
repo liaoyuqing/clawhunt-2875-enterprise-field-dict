@@ -1,8 +1,9 @@
 # 真实命令输出留档
 # 命令：python gen/verify.py
-# 目录：仓库根目录（相对路径，无本机绝对路径）
+# 目录：仓库根目录（文中均为相对路径）
 # 采集时间：2026-12-06（Asia/Shanghai）
 # ---------------------------------------------------------------
+
 == 1. fields.md 字段与 8 属性 ==
   OK   Markdown 字段数 32（要求 >= 24）
   OK   8 属性齐全的字段 32 / 32
@@ -50,8 +51,8 @@
     fields.md       19688 bytes
     fields.xlsx     22824 bytes
     enums.md        10482 bytes
-    README.md        7166 bytes
+    README.md        7355 bytes
 
 结果: 32 项通过, 0 项失败
-[exit=0]
 
+[exit=0]
